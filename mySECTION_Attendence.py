@@ -1,3 +1,4 @@
+# student names data 
 Students_in_AIML_D_section = {
     "PAMULURI SUJITH KUMAR REDDY": {"percentage": 50},
     "PANDIKALA ASWINI": {"percentage": 60},
@@ -52,21 +53,48 @@ Students_in_AIML_D_section = {
     "SHAIK REHAAN": {"percentage": 73},
     "SHAIK SAIDAVALI": {"percentage": 52},
 }
-def mark_attendance():
+
+# periods ni index ga chupiyadaniki idi, 0 period undadu kabatti leisure period pettanu, 1-8 period index lo untayi
+Time_table_of_Periods = ["leisure" ,"Maths","Python", "English", "Engineering Graphics", "Machine Learning", "IKS", "Design thinking", "Data Science"]
+
+
+def Attendence_system_AIML_D_section():
+
+    while True:  
+           Period_input = int(input("Which period you are taking class (1-8): "))
+           if Period_input in range(1, 9):
+               print(f"Taking attendance for period {Period_input}...")
+               break
+           else:
+                print("Invalid input. Please enter the valid period")
+
+    print(f" taking attendence for subject ",Time_table_of_Periods[Period_input])
+
+
+
     for name in Students_in_AIML_D_section:
-        while True:  # keeps asking until correct input
+        while True: 
             status = input(f"{name} present? (p/a): ").lower()
 
             if status == "p":
-                Students_in_AIML_D_section[name]["percentage"] += 1
+                if Period_input >= 1 and Period_input <= 3:
+                    Students_in_AIML_D_section[name]["percentage"] += 0.12
+                elif Period_input >= 4 and Period_input <= 8:
+                    Students_in_AIML_D_section[name]["percentage"] += 0.08
+
                 break
             elif status == "a":
-                Students_in_AIML_D_section[name]["percentage"] -= 2
+                if Period_input >= 1 and Period_input <= 3:
+                    Students_in_AIML_D_section[name]["percentage"] += 0.12
+                elif Period_input >= 4 and Period_input <= 8:
+                    Students_in_AIML_D_section[name]["percentage"] += 0.08
                 break
             else:
                 print("Wrong input. Enter only 'p' or 'a'.")
         
         print(f"{name}: {Students_in_AIML_D_section[name]['percentage']}")
-        
 
-mark_attendance()
+
+
+Attendence_system_AIML_D_section()
+        
